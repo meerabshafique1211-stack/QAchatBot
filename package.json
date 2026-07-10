@@ -1,0 +1,25 @@
+{
+  "name": "qa-bot-2",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "postinstall": "npm run build -w packages/shared",
+    "predev": "npm run build -w packages/shared",
+    "predev:web": "npm run build -w packages/shared",
+    "predev:worker": "npm run build -w packages/shared",
+    "dev": "concurrently -n web,worker -c blue,green \"npm run dev:web\" \"npm run dev:worker\"",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:worker": "npm run dev -w apps/worker",
+    "build": "npm run build -w packages/shared && npm run build -w apps/worker && npm run build -w apps/web",
+    "supabase:start": "npx supabase start",
+    "supabase:stop": "npx supabase stop",
+    "supabase:reset": "npx supabase db reset"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}
