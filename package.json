@@ -14,6 +14,7 @@
     "dev:web": "npm run dev -w apps/web",
     "dev:worker": "npm run dev -w apps/worker",
     "build": "npm run build -w packages/shared && npm run build -w apps/worker && npm run build -w apps/web",
+    "start": "npm run start -w apps/web",
     "supabase:start": "npx supabase start",
     "supabase:stop": "npx supabase stop",
     "supabase:reset": "npx supabase db reset"
